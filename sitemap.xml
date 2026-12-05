@@ -1,4 +1,79 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://vitinclout.github.io/mahel-systems-site/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://vitinclout.github.io/mahel-systems-site/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/logo-mahel-systems.jpg</image:loc>
+      <image:title>Logotipo oficial da MAHEL SYSTEMS</image:title>
+      <image:caption>Símbolo dourado com o nome MAHEL SYSTEMS sobre fundo preto</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/s-card-mahel-systems.jpg</image:loc>
+      <image:title>S. CARD da MAHEL SYSTEMS</image:title>
+      <image:caption>Cartão S. CARD, conceito em desenvolvimento, com valores ilustrativos em traços</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/logo-dourada-mahel-systems.jpg</image:loc>
+      <image:title>Logotipo dourado da MAHEL SYSTEMS</image:title>
+      <image:caption>Logotipo dourado com a letra M sobre fundo preto</image:caption>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://vitinclout.github.io/mahel-systems-site/imagens.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/logo-mahel-systems.jpg</image:loc>
+      <image:title>Logotipo oficial da MAHEL SYSTEMS</image:title>
+      <image:caption>Símbolo dourado com o nome MAHEL SYSTEMS sobre fundo preto</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/s-card-mahel-systems.jpg</image:loc>
+      <image:title>S. CARD da MAHEL SYSTEMS</image:title>
+      <image:caption>Cartão S. CARD, conceito em desenvolvimento, com valores ilustrativos em traços</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/print-login-mahel-systems.png</image:loc>
+      <image:title>Tela de login do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Print de demonstração da tela de login com o botão Continuar com o Google (dados de teste)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/print-inicio-mahel-systems.png</image:loc>
+      <image:title>Tela inicial do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Print de demonstração da tela inicial com o saldo em destaque, ações rápidas e cartões de contas (dados de teste)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/print-contas-mahel-systems.png</image:loc>
+      <image:title>Tela de contas do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Print de demonstração da tela de contas com o cadastro manual de contas (dados de teste)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/print-extrato-mahel-systems.png</image:loc>
+      <image:title>Tela de extrato do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Print de demonstração da tela de extrato com filtros e lista de movimentações (dados de teste)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/print-analise-mahel-systems.png</image:loc>
+      <image:title>Tela de análise do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Print de demonstração da tela de análise com gráficos de receitas e despesas por categoria (dados de teste)</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/logo-dourada-mahel-systems.jpg</image:loc>
+      <image:title>Logotipo dourado da MAHEL SYSTEMS</image:title>
+      <image:caption>Logotipo dourado com a letra M sobre fundo preto</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/icone-mahel-systems-512.png</image:loc>
+      <image:title>Ícone do aplicativo MAHEL SYSTEMS</image:title>
+      <image:caption>Ícone do aplicativo para a loja, símbolo dourado sobre fundo preto, 512 por 512 pixels</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://vitinclout.github.io/mahel-systems-site/imagens/destaque-mahel-systems-1024x500.png</image:loc>
+      <image:title>Imagem de destaque da MAHEL SYSTEMS</image:title>
+      <image:caption>Imagem de destaque para a loja com o logotipo e o slogan Seu universo financeiro em um só lugar, 1024 por 500 pixels</image:caption>
+    </image:image>
+  </url>
 </urlset>
