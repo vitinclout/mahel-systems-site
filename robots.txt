@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://vitinclout.github.io/mahel-systems-site/sitemap.xml
