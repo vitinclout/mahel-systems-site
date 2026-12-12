@@ -627,6 +627,8 @@
 
       /* ajustes de layout da repaginação */
       .phone-stage{flex-direction:column;align-items:center}
+      .phone-stage{touch-action:pan-y;cursor:grab}
+      .phone-stage:active{cursor:grabbing}
       .hero-grid>*{min-width:0}
       .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
       @media(min-width:860px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -1184,20 +1186,6 @@
         onScroll();
       })();
     </script>
-    <script>
-      // Demonstração do telefone: alterna entre Início, Análise e Perfil.
-      (function () {
-        var phone = document.querySelector(".phone");
-        if (!phone) return;
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-        var screens = ["inicio", "analise", "perfil"];
-        var i = 0;
-        setInterval(function () {
-          i = (i + 1) % screens.length;
-          phone.setAttribute("data-screen", screens[i]);
-        }, 3500);
-      })();
-    </script>
 
     <button id="toTop" aria-label="Voltar ao topo">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m18 15-6-6-6 6"/></svg>
@@ -1257,27 +1245,65 @@
           }, { threshold: 0.4 });
           counters.forEach(function (el) { cio.observe(el); });
         } else counters.forEach(count);
-        /* abas do celular (sincroniza com a rotação automática) */
+        /* celular interativo: inclina com mouse/toque; sem interação,
+           movimenta-se sozinho rápido (balanço 3D + troca de telas) */
         var phone = document.querySelector(".phone");
+        var stage = document.querySelector(".phone-stage");
         var tabs = document.querySelectorAll(".phone-tabs button");
+        var screens = ["inicio", "analise", "perfil"];
         function setScreen(name) {
           if (phone && phone.getAttribute("data-screen") !== name) phone.setAttribute("data-screen", name);
           tabs.forEach(function (b) { b.classList.toggle("on", b.getAttribute("data-go") === name); });
         }
-        tabs.forEach(function (b) { b.addEventListener("click", function () { setScreen(b.getAttribute("data-go")); }); });
-        if (phone && "MutationObserver" in window) {
-          new MutationObserver(function () { setScreen(phone.getAttribute("data-screen")); })
-            .observe(phone, { attributes: true, attributeFilter: ["data-screen"] });
-        }
-        /* tilt 3D do celular */
-        var stage = document.querySelector(".phone-stage");
-        if (stage && phone && !reduce && window.matchMedia("(hover: hover)").matches) {
-          stage.addEventListener("mousemove", function (e) {
+        var interagindo = false, retomarEm = 0, visivel = true;
+        function pausarAuto(ms) { interagindo = true; retomarEm = performance.now() + (ms || 3000); }
+        tabs.forEach(function (b) {
+          b.addEventListener("click", function () { setScreen(b.getAttribute("data-go")); pausarAuto(4000); });
+        });
+        if (phone && stage && !reduce) {
+          phone.style.transition = "none";
+          var alvo = { rx: 0, ry: 0, ty: 0 }, atual = { rx: 0, ry: 0, ty: 0 };
+          var ultimaTroca = performance.now();
+          if ("IntersectionObserver" in window) {
+            new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; }, { threshold: 0.05 }).observe(stage);
+          }
+          function seguirPonteiro(e) {
             var r = stage.getBoundingClientRect();
             var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-            phone.style.transform = "rotateY(" + (x * 12).toFixed(1) + "deg) rotateX(" + (-y * 9).toFixed(1) + "deg)";
+            alvo.ry = Math.max(-18, Math.min(18, x * 26));
+            alvo.rx = Math.max(-13, Math.min(13, -y * 18));
+            alvo.ty = -6;
+            pausarAuto(3000);
+          }
+          stage.addEventListener("pointermove", seguirPonteiro);
+          stage.addEventListener("pointerdown", seguirPonteiro);
+          ["pointerleave", "pointerup", "pointercancel"].forEach(function (ev) {
+            stage.addEventListener(ev, function () { retomarEm = performance.now() + 2500; });
           });
-          stage.addEventListener("mouseleave", function () { phone.style.transform = ""; });
+          (function animar(agora) {
+            requestAnimationFrame(animar);
+            if (!visivel || document.hidden) return;
+            if (interagindo && agora >= retomarEm) interagindo = false;
+            if (!interagindo) {
+              /* movimento automático rápido: balanço 3D contínuo */
+              var t = agora / 1000;
+              alvo.ry = Math.sin(t * 2.6) * 17;
+              alvo.rx = Math.cos(t * 3.4) * 8;
+              alvo.ty = Math.sin(t * 2.1) * -11;
+              if (agora - ultimaTroca >= 2000) {
+                ultimaTroca = agora;
+                var i = screens.indexOf(phone.getAttribute("data-screen"));
+                setScreen(screens[(i + 1) % screens.length]);
+              }
+            } else {
+              ultimaTroca = agora;
+            }
+            atual.rx += (alvo.rx - atual.rx) * 0.09;
+            atual.ry += (alvo.ry - atual.ry) * 0.09;
+            atual.ty += (alvo.ty - atual.ty) * 0.09;
+            phone.style.transform = "translateY(" + atual.ty.toFixed(1) + "px) rotateY(" +
+              atual.ry.toFixed(1) + "deg) rotateX(" + atual.rx.toFixed(1) + "deg)";
+          })(performance.now());
         }
         /* holofote nos cartões */
         document.querySelectorAll(".feat,.step").forEach(function (card) {
