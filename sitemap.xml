@@ -76,4 +76,19 @@
       <image:caption>Imagem de destaque para a loja com o logotipo e o slogan Seu universo financeiro em um só lugar, 1024 por 500 pixels</image:caption>
     </image:image>
   </url>
+  <url>
+    <loc>https://www.mahelsystems.com.br/como-organizar-as-financas.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mahelsystems.com.br/controle-de-gastos.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://www.mahelsystems.com.br/metas-financeiras.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
