@@ -32,11 +32,11 @@
       "applicationCategory": "FinanceApplication",
       "operatingSystem": "Android, Web",
       "description": "Aplicativo de organização financeira. O usuário cadastra suas contas bancárias manualmente, registra receitas e despesas, vê o saldo total consolidado, o extrato com filtros e a análise das suas finanças.",
-      "softwareVersion": "1.1.12",
+      "softwareVersion": "1.1.13",
       "fileSize": "1.9 MB",
       "inLanguage": "pt-BR",
       "url": "https://www.mahelsystems.com.br/",
-      "downloadUrl": "https://www.mahelsystems.com.br/downloads/mahel-systems-v1.1.12.apk"
+      "downloadUrl": "https://www.mahelsystems.com.br/downloads/mahel-systems-v1.1.13.apk"
     }
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -644,6 +644,10 @@
         .rv{opacity:1;transform:none;transition:none}
         .phone{transition:none}
       }
+      /* Malena se mexendo no site (2026-12-13) */
+      @keyframes malenaSiteFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+      .malena-site{animation:malenaSiteFloat 2.8s ease-in-out infinite;cursor:pointer}
+      @media (prefers-reduced-motion: reduce){.malena-site{animation:none}}
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2626996292351419"
          crossorigin="anonymous"></script>
@@ -939,7 +943,7 @@
             <div class="sec-head rv">
               <h2>Conheça a <span class="name-style">Malena</span>, sua assistente no app</h2>
               <p>Oi, eu sou a Malena! 😄 Toque na minha foto no canto do app e converse comigo: eu leio só os dados que você cadastra — sem conexão com bancos — e respondo com os seus números reais, de um jeito leve e engraçado, para ajudar você a cuidar do dinheiro sem tédio.</p>
-              <img class="malena-site" src="malena.webp" alt="Malena, assistente oficial da MAHEL SYSTEMS" width="260" loading="lazy" style="border-radius:24px;border:2px solid rgba(247,198,0,.6);box-shadow:0 14px 36px rgba(0,0,0,.45);margin-top:18px;max-width:100%;height:auto">
+              <img class="malena-site" id="malenaSite" src="malena-pose-comemorando.webp" alt="Malena, assistente oficial da MAHEL SYSTEMS" width="260" loading="lazy" style="border-radius:24px;border:2px solid rgba(247,198,0,.6);box-shadow:0 14px 36px rgba(0,0,0,.45);margin-top:18px;max-width:100%;height:auto">
             </div>
             <figure class="ai-demo rv">
               <img src="malena-demo.gif" alt="Demonstração da Malena respondendo dentro do app" width="320" height="526" loading="lazy" />
@@ -1102,14 +1106,14 @@
             <h2>Baixe a <span class="name-style">MAHEL SYSTEMS</span></h2>
             <p>Instale o aplicativo no seu Android ou use direto no navegador, sem instalar nada. Sua conta é a mesma nos dois.</p>
             <div class="dl-actions">
-              <a class="btn btn-yellow" href="https://www.mahelsystems.com.br/downloads/mahel-systems-v1.1.12.apk" download>
+              <a class="btn btn-yellow" href="https://www.mahelsystems.com.br/downloads/mahel-systems-v1.1.13.apk" download>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/><path d="m7 9 5 5 5-5"/><path d="M12 14V3"/></svg>
                 Baixar o app para Android
               </a>
               <a class="btn btn-ghost" href="https://www.mahelsystems.com.br/app/" target="_blank" rel="noopener">Usar no navegador</a>
             </div>
             <div class="dl-meta">
-              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Versão 1.1.12</span>
+              <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Versão 1.1.13</span>
               <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Arquivo de 1,9 MB</span>
               <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Android 8 ou mais novo</span>
             </div>
@@ -1329,6 +1333,10 @@
         var track = document.getElementById("tickerTrack");
         if (track) track.innerHTML += track.innerHTML;
       })();
+    </script>
+    <script>
+      // Malena gesticulando: troca de pose/cara sozinha (pausa com reduced-motion)
+      (function(){var el=document.getElementById("malenaSite");if(!el)return;var poses=["comemorando","explicando","apontando","joinha","engracada","alerta"];var i=0;function next(){i=(i+1)%poses.length;el.src="malena-pose-"+poses[i]+".webp";}el.addEventListener("click",next);if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){setInterval(next,1900);}})();
     </script>
   </body>
 </html>
