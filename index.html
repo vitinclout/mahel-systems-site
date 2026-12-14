@@ -648,6 +648,24 @@
       @keyframes malenaSiteFloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
       .malena-site{animation:malenaSiteFloat 2.8s ease-in-out infinite;cursor:pointer}
       @media (prefers-reduced-motion: reduce){.malena-site{animation:none}}
+      /* Malena anuncia WhatsApp (2026-12-14) */
+      .wa-news{display:grid;gap:26px;align-items:center;background:linear-gradient(135deg,rgba(37,211,102,.14),rgba(247,198,0,.10));border:1px solid rgba(37,211,102,.45);border-radius:28px;padding:28px}
+      @media(min-width:860px){.wa-news{grid-template-columns:1.15fr .85fr;padding:38px}}
+      .wa-badge{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:7px 14px;border-radius:999px}
+      .wa-badge .dot{width:9px;height:9px;border-radius:50%;background:#062b16;animation:waPulse 1.4s ease-in-out infinite}
+      @keyframes waPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.75)}}
+      .wa-news h2{margin:16px 0 10px}
+      .wa-cmds{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0;padding:0;list-style:none}
+      .wa-cmds li{background:rgba(0,0,0,.45);border:1px solid rgba(37,211,102,.5);border-radius:999px;padding:8px 14px;font-size:14px}
+      .wa-cmds code{color:#7bf0a8;font-family:ui-monospace,Menlo,monospace}
+      .wa-chat{background:#0b141a;border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+      .wa-chat-head{display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:12px}
+      .wa-chat-head img{width:46px;height:46px;object-fit:cover;border-radius:50%;border:2px solid #25d366}
+      .wa-bubble{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45}
+      .wa-bubble.me{align-self:flex-end;background:#005c4b;color:#e7ffdb;border-bottom-right-radius:4px}
+      .wa-bubble.her{align-self:flex-start;background:#1f2c34;color:#e9edef;border-bottom-left-radius:4px}
+      .wa-note{margin-top:16px;font-size:14px;opacity:.85}
+      @media (prefers-reduced-motion: reduce){.wa-badge .dot{animation:none}}
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2626996292351419"
          crossorigin="anonymous"></script>
@@ -675,6 +693,7 @@
           <a href="#recursos">Recursos</a>
           <a href="#como-funciona">Como funciona</a>
           <a href="#assistente">Malena</a>
+          <a href="#whatsapp">WhatsApp</a>
           <a href="#planos">Planos</a>
           <a href="#s-card">S. CARD</a>
           <a href="#faq">Dúvidas</a>
@@ -980,6 +999,39 @@
         </div>
       </section>
 
+      <!-- ============ MALENA ANUNCIA: WHATSAPP ============ -->
+      <section id="whatsapp">
+        <div class="wrap">
+          <div class="wa-news rv">
+            <div>
+              <span class="wa-badge"><span class="dot"></span> Novidade da Malena</span>
+              <h2>📣 Gente, a MAHEL agora conversa pelo <span class="name-style">WhatsApp</span>!</h2>
+              <p>Sou eu, a Malena, com notícia boa: o app da MAHEL SYSTEMS ganhou conexão com o WhatsApp. Você manda uma mensagem curtinha e ela vira lançamento dentro do app — sem abrir tela nenhuma. Crie <strong>metas</strong>, monte <strong>planos de orçamento</strong>, cadastre <strong>cartão</strong> (só nome, limite e vencimento — nunca o número do cartão), registre <strong>gastos e receitas</strong> e consulte seu <strong>saldo</strong>, tudo pela conversa.</p>
+              <ul class="wa-cmds">
+                <li><code>meta viagem 5000</code></li>
+                <li><code>plano mercado 800</code></li>
+                <li><code>cartão nubank 5000 vencimento 10</code></li>
+                <li><code>gastei 50 mercado</code></li>
+                <li><code>saldo</code></li>
+              </ul>
+              <p class="wa-note"><strong>Como funciona:</strong> dentro do app, em Perfil &gt; WhatsApp, você gera um código e vincula seu número. <strong>Status honesto:</strong> a integração está em ativação e testes finais — assim que o número oficial estiver liberado para todo mundo, avisamos aqui e no app. 💛</p>
+              <p style="margin:20px 0 0"><a class="btn btn-yellow" href="https://www.mahelsystems.com.br/app/">Abrir o app e conectar</a></p>
+            </div>
+            <div class="wa-chat" aria-label="Exemplo de conversa com a MAHEL pelo WhatsApp">
+              <div class="wa-chat-head">
+                <img src="malena-pose-joinha.webp" alt="Malena" loading="lazy">
+                <div><strong>Malena · MAHEL SYSTEMS</strong><br><small>online agora</small></div>
+              </div>
+              <div class="wa-bubble me">meta viagem 5000</div>
+              <div class="wa-bubble her">Pronto! 🎉 Meta “viagem” de R$ 5.000 criada no seu app. Bora juntar?</div>
+              <div class="wa-bubble me">plano mercado 800</div>
+              <div class="wa-bubble her">Plano de mercado de R$ 800 para este mês, anotado! 🛒</div>
+              <div class="wa-bubble me">saldo</div>
+              <div class="wa-bubble her">Seu saldo consolidado está no app, do jeitinho que você cadastrou. 💛</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- ============ PLANOS ============ -->
       <section id="planos" class="alt">
