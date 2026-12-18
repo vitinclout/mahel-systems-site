@@ -705,6 +705,22 @@
         .wa-popup-malena{animation:none}
         .wa-popup-close:hover{transform:none}
       }
+
+      /* Sobre nós / Fale conosco: botões no rodapé + painel */
+      .foot-btn{appearance:none;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink-2);font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
+      .foot-btn:hover{color:var(--yellow)}
+      .foot-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+      .info-modal-overlay{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s ease}
+      .info-modal-overlay.show{opacity:1;pointer-events:auto}
+      .info-modal{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#171410,#0d0d0d 60%);border:1px solid rgba(247,198,0,.55);border-radius:28px;padding:34px 34px 30px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 6px rgba(247,198,0,.07);transform:translateY(16px) scale(.98);transition:transform .32s cubic-bezier(.2,.9,.3,1.15)}
+      .info-modal-sm{width:min(620px,100%)}
+      .info-modal-overlay.show .info-modal{transform:none}
+      .info-modal .founder-head{margin-bottom:28px}
+      .info-modal .features{grid-template-columns:1fr}
+      @media(min-width:700px){.info-modal .features{grid-template-columns:1fr 1fr 1fr}}
+      .info-modal .honest{margin-top:22px}
+      @media(max-width:560px){.info-modal{padding:26px 20px 22px;border-radius:22px}}
+      @media (prefers-reduced-motion: reduce){.info-modal-overlay,.info-modal{transition:none}}
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2626996292351419"
          crossorigin="anonymous"></script>
@@ -735,8 +751,8 @@
           <a href="#whatsapp">WhatsApp</a>
           <a href="#planos">Planos</a>
           <a href="#s-card">S. CARD</a>
-          <a href="#sobre-nos">Sobre nós</a>
-          <a href="#fale-conosco">Fale conosco</a>
+          <a href="#sobre-nos" data-open-info="sobreNosOverlay" aria-haspopup="dialog">Sobre nós</a>
+          <a href="#fale-conosco" data-open-info="faleConoscoOverlay" aria-haspopup="dialog">Fale conosco</a>
           <a href="#faq">Dúvidas</a>
         </nav>
         <button class="menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false">
@@ -1154,56 +1170,6 @@
 
 
 
-      <!-- ============ SOBRE NÓS ============ -->
-      <section id="sobre-nos" class="alt">
-        <div class="wrap">
-          <div class="founder-head rv">
-            <figure class="founder-photo">
-              <img src="victor-costa-alves.jpg" alt="Foto de VICTOR COSTA ALVES, criador da MAHEL SYSTEMS e do S. CARD" width="220" height="320" loading="lazy">
-              <figcaption>VICTOR COSTA ALVES<span>Criador e fundador</span></figcaption>
-            </figure>
-            <div class="sec-head">
-              <span class="eyebrow">Sobre nós</span>
-              <h2>Quem criou a <span class="name-style">MAHEL</span> e o S. CARD</h2>
-              <p>A <strong>MAHEL SYSTEMS</strong> e o <strong>S. CARD</strong> foram criados por <strong>VICTOR COSTA ALVES</strong>, fundador da MAHEL SYSTEMS. É ele quem idealizou o aplicativo, a marca e o conceito do cartão inteligente — e quem responde pela empresa.</p>
-            </div>
-          </div>
-          <div class="features">
-            <article class="feat rv">
-              <h3>MAHEL SYSTEMS</h3>
-              <p>Aplicativo de organização financeira pessoal criado por <strong>VICTOR COSTA ALVES</strong>: contas, receitas, despesas, metas, orçamentos, relatórios e a Malena, assistente de IA, em um só lugar.</p>
-            </article>
-            <article class="feat rv">
-              <h3>S. CARD</h3>
-              <p>Cartão inteligente também criado por <strong>VICTOR COSTA ALVES</strong>: o conceito de escolher, direto no cartão, de qual conta o dinheiro sai em cada pagamento. Ainda é um conceito em desenvolvimento.</p>
-            </article>
-            <article class="feat rv">
-              <h3>O fundador</h3>
-              <p><strong>VICTOR COSTA ALVES</strong> é o criador e representante oficial da MAHEL SYSTEMS. Contato oficial: <a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a>.</p>
-            </article>
-          </div>
-          <div class="honest rv">
-            <p><strong>Autoria:</strong> a MAHEL SYSTEMS e o S. CARD são criações de <strong>VICTOR COSTA ALVES</strong>.</p>
-          </div>
-        </div>
-      </section>
-
-
-      <!-- ============ FALE CONOSCO ============ -->
-      <section id="fale-conosco">
-        <div class="wrap">
-          <div class="sec-head rv">
-            <span class="eyebrow">Fale conosco</span>
-            <h2>Fale com a <span class="name-style">MAHEL SYSTEMS</span></h2>
-            <p>Dúvida, sugestão ou problema com o aplicativo? O canal oficial de contato da MAHEL SYSTEMS é o e-mail abaixo. Escreva para a gente que respondemos por lá.</p>
-          </div>
-          <div class="honest rv">
-            <p><strong>E-mail oficial:</strong> <a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a></p>
-          </div>
-          <p class="rv" style="margin:22px 0 0"><a class="btn btn-yellow" href="mailto:mahelsystems@gmail.com">Enviar e-mail</a></p>
-        </div>
-      </section>
-
       <!-- ============ FAQ ============ -->
       <section id="faq">
         <div class="wrap">
@@ -1292,8 +1258,8 @@
             <a href="#o-app">O app</a>
             <a href="#recursos">Recursos</a>
             <a href="#s-card">S. CARD</a>
-            <a href="#sobre-nos">Sobre nós</a>
-            <a href="#fale-conosco">Fale conosco</a>
+            <button class="foot-btn" type="button" data-open-info="sobreNosOverlay" aria-haspopup="dialog">Sobre nós</button>
+            <button class="foot-btn" type="button" data-open-info="faleConoscoOverlay" aria-haspopup="dialog">Fale conosco</button>
             <a href="#baixar">Baixar</a>
             <a href="#planos">Planos</a>
             <a href="#faq">Dúvidas</a>
@@ -1479,6 +1445,75 @@
         /* letreiro: duplica para loop contínuo */
         var track = document.getElementById("tickerTrack");
         if (track) track.innerHTML += track.innerHTML;
+      })();
+    </script>
+
+    <!-- Sobre nós / Fale conosco: botões no rodapé abrem painel -->
+    <div class="info-modal-overlay" id="sobreNosOverlay" hidden>
+      <div class="info-modal" role="dialog" aria-modal="true" aria-labelledby="sobreNosTitle">
+        <button class="wa-popup-close" type="button" data-close-info aria-label="Fechar Sobre nós">✕</button>
+<div class="founder-head">
+            <figure class="founder-photo">
+              <img src="victor-costa-alves.jpg" alt="Foto de VICTOR COSTA ALVES, criador da MAHEL SYSTEMS e do S. CARD" width="220" height="320" loading="lazy">
+              <figcaption>VICTOR COSTA ALVES<span>Criador e fundador</span></figcaption>
+            </figure>
+            <div class="sec-head">
+              <span class="eyebrow">Sobre nós</span>
+              <h2 id="sobreNosTitle">Quem criou a <span class="name-style">MAHEL</span> e o S. CARD</h2>
+              <p>A <strong>MAHEL SYSTEMS</strong> e o <strong>S. CARD</strong> foram criados por <strong>VICTOR COSTA ALVES</strong>, fundador da MAHEL SYSTEMS. É ele quem idealizou o aplicativo, a marca e o conceito do cartão inteligente — e quem responde pela empresa.</p>
+            </div>
+          </div>
+          <div class="features">
+            <article class="feat">
+              <h3>MAHEL SYSTEMS</h3>
+              <p>Aplicativo de organização financeira pessoal criado por <strong>VICTOR COSTA ALVES</strong>: contas, receitas, despesas, metas, orçamentos, relatórios e a Malena, assistente de IA, em um só lugar.</p>
+            </article>
+            <article class="feat">
+              <h3>S. CARD</h3>
+              <p>Cartão inteligente também criado por <strong>VICTOR COSTA ALVES</strong>: o conceito de escolher, direto no cartão, de qual conta o dinheiro sai em cada pagamento. Ainda é um conceito em desenvolvimento.</p>
+            </article>
+            <article class="feat">
+              <h3>O fundador</h3>
+              <p><strong>VICTOR COSTA ALVES</strong> é o criador e representante oficial da MAHEL SYSTEMS. Contato oficial: <a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a>.</p>
+            </article>
+          </div>
+          <div class="honest">
+            <p><strong>Autoria:</strong> a MAHEL SYSTEMS e o S. CARD são criações de <strong>VICTOR COSTA ALVES</strong>.</p>
+          </div>
+      </div>
+    </div>
+    <div class="info-modal-overlay" id="faleConoscoOverlay" hidden>
+      <div class="info-modal info-modal-sm" role="dialog" aria-modal="true" aria-labelledby="faleConoscoTitle">
+        <button class="wa-popup-close" type="button" data-close-info aria-label="Fechar Fale conosco">✕</button>
+<div class="sec-head">
+            <span class="eyebrow">Fale conosco</span>
+            <h2 id="faleConoscoTitle">Fale com a <span class="name-style">MAHEL SYSTEMS</span></h2>
+            <p>Dúvida, sugestão ou problema com o aplicativo? O canal oficial de contato da MAHEL SYSTEMS é o e-mail abaixo. Escreva para a gente que respondemos por lá.</p>
+          </div>
+          <div class="honest">
+            <p><strong>E-mail oficial:</strong> <a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a></p>
+          </div>
+          <p style="margin:22px 0 0"><a class="btn btn-yellow" href="mailto:mahelsystems@gmail.com">Enviar e-mail</a></p>
+      </div>
+    </div>
+    <script>
+      (function(){
+        var lastFocus=null;
+        function open(id){var o=document.getElementById(id);if(!o)return;lastFocus=document.activeElement;o.hidden=false;requestAnimationFrame(function(){o.classList.add("show");});document.body.style.overflow="hidden";var c=o.querySelector("[data-close-info]");if(c)c.focus();}
+        function close(o){o.classList.remove("show");setTimeout(function(){o.hidden=true;},260);document.body.style.overflow="";if(lastFocus&&lastFocus.focus)lastFocus.focus();}
+        document.querySelectorAll("[data-open-info]").forEach(function(b){b.addEventListener("click",function(e){e.preventDefault();open(b.getAttribute("data-open-info"));});});
+        document.querySelectorAll(".info-modal-overlay").forEach(function(o){
+          o.querySelector("[data-close-info]").addEventListener("click",function(){close(o);});
+          o.addEventListener("click",function(e){if(e.target===o)close(o);});
+          o.addEventListener("keydown",function(e){
+            if(e.key==="Escape")close(o);
+            if(e.key==="Tab"){var f=o.querySelectorAll("button,a[href]");if(!f.length)return;var first=f[0],last=f[f.length-1];
+              if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+              else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
+          });
+        });
+        if(location.hash==="#sobre-nos")open("sobreNosOverlay");
+        if(location.hash==="#fale-conosco")open("faleConoscoOverlay");
       })();
     </script>
     <!-- Pop-up: WhatsApp integrado pausado para manutenção (Malena apontando) -->
