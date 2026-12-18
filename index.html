@@ -673,6 +673,38 @@
       .wa-bubble.her{align-self:flex-start;background:#1f2c34;color:#e9edef;border-bottom-left-radius:4px}
       .wa-note{margin-top:16px;font-size:14px;opacity:.85}
       @media (prefers-reduced-motion: reduce){.wa-badge .dot{animation:none}}
+      /* Pop-up: WhatsApp em manutenção, Malena apontando (2026-12-17) */
+      .wa-popup-overlay{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px;
+        background:rgba(0,0,0,.72);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s ease}
+      .wa-popup-overlay.show{opacity:1;pointer-events:auto}
+      .wa-popup{position:relative;width:min(640px,100%);display:grid;grid-template-columns:190px minmax(0,1fr);gap:8px;align-items:center;
+        background:linear-gradient(150deg,#171410,#0d0d0d 60%);border:1px solid rgba(247,198,0,.55);border-radius:28px;
+        padding:26px 28px 26px 18px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 6px rgba(247,198,0,.07);
+        transform:translateY(16px) scale(.97);transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+      .wa-popup>div{min-width:0}
+      .wa-popup .name-style{white-space:normal}
+      .wa-popup-overlay.show .wa-popup{transform:none}
+      .wa-popup-malena{width:190px;height:190px;object-fit:cover;border-radius:24px;border:3px solid var(--yellow);
+        transform:rotate(-2deg);box-shadow:0 18px 40px rgba(0,0,0,.55);animation:malenaSiteFloat 2.8s ease-in-out infinite}
+      .wa-popup-badge{display:inline-flex;align-items:center;gap:8px;background:#25d366;color:#062b16;font-weight:800;
+        font-size:12px;letter-spacing:.06em;text-transform:uppercase;padding:6px 12px;border-radius:999px}
+      .wa-popup h2{margin:12px 0 8px;font-size:clamp(21px,4.4vw,27px);line-height:1.18}
+      .wa-popup p{margin:0 0 16px;color:var(--ink-2);font-size:15.5px;line-height:1.55}
+      .wa-popup-close{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;cursor:pointer;
+        appearance:none;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--ink);
+        font-size:19px;line-height:1;display:grid;place-items:center;transition:all .2s ease}
+      .wa-popup-close:hover{background:var(--yellow);color:var(--yellow-ink);transform:rotate(90deg)}
+      .wa-popup-close:focus-visible,.wa-popup .btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+      @media(max-width:560px){
+        .wa-popup{grid-template-columns:112px minmax(0,1fr);padding:20px 18px 20px 14px;gap:4px}
+        .wa-popup-malena{width:112px;height:112px;border-radius:18px}
+        .wa-popup p{font-size:14.5px}
+      }
+      @media (prefers-reduced-motion: reduce){
+        .wa-popup-overlay,.wa-popup{transition:none}
+        .wa-popup-malena{animation:none}
+        .wa-popup-close:hover{transform:none}
+      }
     </style>
       <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2626996292351419"
          crossorigin="anonymous"></script>
@@ -1447,6 +1479,48 @@
         /* letreiro: duplica para loop contínuo */
         var track = document.getElementById("tickerTrack");
         if (track) track.innerHTML += track.innerHTML;
+      })();
+    </script>
+    <!-- Pop-up: WhatsApp integrado pausado para manutenção (Malena apontando) -->
+    <div class="wa-popup-overlay" id="waPopupOverlay" hidden>
+      <div class="wa-popup" role="dialog" aria-modal="true" aria-labelledby="waPopupTitle" aria-describedby="waPopupText">
+        <button class="wa-popup-close" id="waPopupClose" type="button" aria-label="Fechar aviso">✕</button>
+        <img class="wa-popup-malena" src="malena-pose-apontando.webp" alt="Malena apontando para o aviso" width="190" height="190">
+        <div>
+          <span class="wa-popup-badge">💬 Aviso da Malena</span>
+          <h2 id="waPopupTitle">O WhatsApp integrado ao app está <span class="name-style">pausado para manutenção</span></h2>
+          <p id="waPopupText">Oi, gente! Sou eu, a Malena 💛 Passando rapidinho pra avisar: a integração do WhatsApp com o app está pausada para manutenção. O app continua funcionando normalmente, viu? Assim que o WhatsApp voltar, eu mesma aviso aqui. Obrigada pela paciência!</p>
+          <button class="btn btn-yellow" id="waPopupOk" type="button">Entendi, Malena!</button>
+        </div>
+      </div>
+    </div>
+    <script>
+      /* Pop-up WhatsApp em manutenção: abre uma vez por visita, fecha no X, no botão, fora ou Esc */
+      (function () {
+        var overlay = document.getElementById("waPopupOverlay");
+        if (!overlay) return;
+        var KEY = "mahel-wa-manutencao-fechado";
+        try { if (sessionStorage.getItem(KEY)) return; } catch (e) {}
+        var closeBtn = document.getElementById("waPopupClose");
+        var okBtn = document.getElementById("waPopupOk");
+        var lastFocus = document.activeElement;
+        function close() {
+          overlay.classList.remove("show");
+          try { sessionStorage.setItem(KEY, "1"); } catch (e) {}
+          setTimeout(function () { overlay.hidden = true; }, 320);
+          document.removeEventListener("keydown", onKey);
+          if (lastFocus && lastFocus.focus) lastFocus.focus();
+        }
+        function onKey(e) { if (e.key === "Escape") close(); }
+        closeBtn.addEventListener("click", close);
+        okBtn.addEventListener("click", close);
+        overlay.addEventListener("click", function (e) { if (e.target === overlay) close(); });
+        setTimeout(function () {
+          overlay.hidden = false;
+          requestAnimationFrame(function () { overlay.classList.add("show"); });
+          document.addEventListener("keydown", onKey);
+          closeBtn.focus();
+        }, 900);
       })();
     </script>
     <script>
