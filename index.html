@@ -313,6 +313,13 @@
       @media (max-width: 860px) { .ai-intro { flex-direction: column; align-items: stretch; } .ai-demo { flex-basis: auto; max-width: 360px; margin: 0 auto; } }
       /* Fundo translúcido: a logo embaçada do fundo aparece por trás */
       .alt { background: rgba(16,16,16,.72); border-top: 1px solid var(--line-soft); border-bottom: 1px solid var(--line-soft); }
+      .founder-head { display: flex; gap: 36px; align-items: center; margin-bottom: 40px; }
+      .founder-head .sec-head { flex: 1 1 auto; margin-bottom: 0; }
+      .founder-photo { flex: 0 0 220px; margin: 0; text-align: center; }
+      .founder-photo img { display: block; width: 220px; height: 250px; object-fit: cover; object-position: center top; border-radius: 24px; border: 2px solid var(--yellow); box-shadow: 0 24px 50px rgba(0,0,0,.55); }
+      .founder-photo figcaption { margin-top: 12px; font-family: var(--font-display); font-weight: 800; letter-spacing: .04em; color: var(--ink); }
+      .founder-photo figcaption span { display: block; margin-top: 2px; font-family: inherit; font-weight: 600; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--yellow); }
+      @media (max-width: 760px) { .founder-head { flex-direction: column; align-items: stretch; gap: 24px; } .founder-photo { flex-basis: auto; margin: 0 auto; } }
 
       /* Feature cards */
       .features { display: grid; gap: 14px; }
@@ -1118,10 +1125,16 @@
       <!-- ============ SOBRE NÓS ============ -->
       <section id="sobre-nos" class="alt">
         <div class="wrap">
-          <div class="sec-head rv">
-            <span class="eyebrow">Sobre nós</span>
-            <h2>Quem criou a <span class="name-style">MAHEL</span> e o S. CARD</h2>
-            <p>A <strong>MAHEL SYSTEMS</strong> e o <strong>S. CARD</strong> foram criados por <strong>VICTOR COSTA ALVES</strong>, fundador da MAHEL SYSTEMS. É ele quem idealizou o aplicativo, a marca e o conceito do cartão inteligente — e quem responde pela empresa.</p>
+          <div class="founder-head rv">
+            <figure class="founder-photo">
+              <img src="victor-costa-alves.jpg" alt="Foto de VICTOR COSTA ALVES, criador da MAHEL SYSTEMS e do S. CARD" width="220" height="250" loading="lazy">
+              <figcaption>VICTOR COSTA ALVES<span>Criador e fundador</span></figcaption>
+            </figure>
+            <div class="sec-head">
+              <span class="eyebrow">Sobre nós</span>
+              <h2>Quem criou a <span class="name-style">MAHEL</span> e o S. CARD</h2>
+              <p>A <strong>MAHEL SYSTEMS</strong> e o <strong>S. CARD</strong> foram criados por <strong>VICTOR COSTA ALVES</strong>, fundador da MAHEL SYSTEMS. É ele quem idealizou o aplicativo, a marca e o conceito do cartão inteligente — e quem responde pela empresa.</p>
+            </div>
           </div>
           <div class="features">
             <article class="feat rv">
