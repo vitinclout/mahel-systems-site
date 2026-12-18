@@ -709,6 +709,9 @@
       /* Sobre nós / Fale conosco: botões no rodapé + painel */
       .foot-btn{appearance:none;background:none;border:0;cursor:pointer;font:inherit;color:var(--ink-2);font-weight:600;font-size:15px;padding:10px 12px;min-height:44px;display:inline-flex;align-items:center;border-radius:10px}
       .foot-btn:hover{color:var(--yellow)}
+      .foot-gold{display:inline-flex;flex-wrap:nowrap;gap:8px;align-items:center}
+      .foot-btn-gold{color:#1a1405;background:linear-gradient(135deg,#f6d365,#d4af37 55%,#b8860b);border:1px solid rgba(246,211,101,.9);box-shadow:0 4px 18px rgba(212,175,55,.35);font-weight:800;white-space:nowrap}
+      .foot-btn-gold:hover{color:#000;filter:brightness(1.08)}
       .foot-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       .info-modal-overlay{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s ease}
       .info-modal-overlay.show{opacity:1;pointer-events:auto}
@@ -1108,7 +1111,6 @@
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Saldo total consolidado</li>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Extrato com filtros e análise</li>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Malena: 5 mensagens/mês</li>
-                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Login com Google ou e-mail</li>
               </ul>
               <a class="btn btn-ghost" href="https://www.mahelsystems.com.br/app/" target="_blank" rel="noopener">Começar grátis</a>
             </article>
@@ -1118,6 +1120,7 @@
               <div class="price">R$ 29,90<small>/mês</small></div>
               <ul>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Tudo do FREE, sem limites</li>
+                <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Open Finance: conecte seus bancos reais, saldo e extrato automáticos</li>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Metas e orçamento mensal</li>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Malena: 100 mensagens/mês</li>
                 <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg> Feed de notícias de finanças</li>
@@ -1259,8 +1262,7 @@
             <a href="#o-app">O app</a>
             <a href="#recursos">Recursos</a>
             <a href="#s-card">S. CARD</a>
-            <button class="foot-btn" type="button" data-open-info="sobreNosOverlay" aria-haspopup="dialog">Sobre nós</button>
-            <button class="foot-btn" type="button" data-open-info="faleConoscoOverlay" aria-haspopup="dialog">Fale conosco</button>
+            <span class="foot-gold"><button class="foot-btn foot-btn-gold" type="button" data-open-info="sobreNosOverlay" aria-haspopup="dialog">Sobre nós</button><button class="foot-btn foot-btn-gold" type="button" data-open-info="faleConoscoOverlay" aria-haspopup="dialog">Fale conosco</button></span>
             <a href="#baixar">Baixar</a>
             <a href="#planos">Planos</a>
             <a href="#faq">Dúvidas</a>
