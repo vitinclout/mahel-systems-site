@@ -712,6 +712,7 @@
       .foot-btn:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
       .info-modal-overlay{position:fixed;inset:0;z-index:210;display:grid;place-items:center;padding:18px;background:rgba(0,0,0,.74);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .28s ease}
       .info-modal-overlay.show{opacity:1;pointer-events:auto}
+      .info-modal-overlay[hidden]{display:none}
       .info-modal{position:relative;width:min(880px,100%);max-height:92vh;overflow:auto;background:linear-gradient(150deg,#171410,#0d0d0d 60%);border:1px solid rgba(247,198,0,.55);border-radius:28px;padding:34px 34px 30px;box-shadow:0 40px 90px rgba(0,0,0,.7),0 0 0 6px rgba(247,198,0,.07);transform:translateY(16px) scale(.98);transition:transform .32s cubic-bezier(.2,.9,.3,1.15)}
       .info-modal-sm{width:min(620px,100%)}
       .info-modal-overlay.show .info-modal{transform:none}
@@ -1488,12 +1489,13 @@
 <div class="sec-head">
             <span class="eyebrow">Fale conosco</span>
             <h2 id="faleConoscoTitle">Fale com a <span class="name-style">MAHEL SYSTEMS</span></h2>
-            <p>Dúvida, sugestão ou problema com o aplicativo? O canal oficial de contato da MAHEL SYSTEMS é o e-mail abaixo. Escreva para a gente que respondemos por lá.</p>
+            <p>Dúvida, sugestão ou problema com o aplicativo? Os canais oficiais de contato da MAHEL SYSTEMS são o e-mail e o WhatsApp abaixo. Escreva para a gente que respondemos por lá.</p>
           </div>
-          <div class="honest">
+          <div class="honest" style="flex-direction:column;gap:10px">
             <p><strong>E-mail oficial:</strong> <a href="mailto:mahelsystems@gmail.com">mahelsystems@gmail.com</a></p>
+            <p><strong>WhatsApp oficial:</strong> <a href="https://wa.me/5521980201557" target="_blank" rel="noopener" style="white-space:nowrap">(21) 98020-1557</a></p>
           </div>
-          <p style="margin:22px 0 0"><a class="btn btn-yellow" href="mailto:mahelsystems@gmail.com">Enviar e-mail</a></p>
+          <p style="margin:22px 0 0;display:flex;gap:12px;flex-wrap:wrap"><a class="btn btn-yellow" href="mailto:mahelsystems@gmail.com">Enviar e-mail</a><a class="btn btn-ghost" href="https://wa.me/5521980201557" target="_blank" rel="noopener">Chamar no WhatsApp</a></p>
       </div>
     </div>
     <script>
